@@ -4,6 +4,8 @@
 
 **A game-theory dev team, packaged as a Claude Code plugin.** Your agents stop agreeing and start competing.
 
+**Website:** [nash-agents.vercel.app](https://nash-agents.vercel.app)
+
 Run parallel agents and they herd: same answer, same nitpicks, same blind spots, because they're copies of the same model. Nash fixes this with game theory. Every multi-agent job becomes a game whose rules make the herd's move a losing one.
 
 <p align="center">

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>nash: coding agents that compete</title>
+<meta name="description" content="A Claude Code plugin that makes parallel agents compete, not copy. Five skills: decide, review, debug, test and loop.">
+<meta property="og:title" content="nash: coding agents that compete">
+<meta property="og:description" content="A Claude Code plugin that makes parallel agents compete, not copy.">
+<meta property="og:image" content="https://nash-agents.vercel.app/poster.jpg">
+<meta property="og:url" content="https://nash-agents.vercel.app/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=chillax@500,600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav container">
+  <a class="mark" href="#main"><img src="logo.svg" alt="" width="36" height="36">nash</a>
+  <nav aria-label="Main"><a href="#games">Games</a><a href="#results">Results</a><a href="https://github.com/prathameshfuke/nash">GitHub</a></nav>
+</header>
+<main id="main">
+<section class="hero container">
+  <div class="hero-text">
+    <h1>Your agents should disagree.</h1>
+    <p class="lead">A Claude Code plugin that makes parallel agents compete, not copy.</p>
+    <div class="actions"><a class="btn btn--primary" href="#install">Install nash</a><a class="btn" href="#demo">Watch the demo</a></div>
+  </div>
+  <div class="table-top">
+    <span class="under" aria-hidden="true"></span>
+    <div class="board">
+      <p class="q">“The dashboard takes 8s, aggregating 6 microservices.”</p>
+      <div class="seg" role="group" aria-label="How the five agents are run">
+        <button type="button" data-mode="plain" aria-pressed="false">Plain fan-out</button>
+        <button type="button" data-mode="nash" aria-pressed="true">With nash</button>
+      </div>
+      <ol class="hands" id="hands">
+        <li class="c1">Cache it</li><li class="c2">Trace and fix the slow services</li><li class="c3">Event-fed read model</li><li class="c4">Lazy widgets</li><li class="c5">Push alerts</li>
+      </ol>
+      <p class="tally" aria-live="polite"><b id="tally">5 of 5</b> <span>answers were different</span></p>
+    </div>
+  </div>
+</section>
+
+<section class="games container" id="games">
+  <h2>Five games, one per job</h2>
+  <ul class="rows">
+    <li><code>/nash:decide</code><h3>Ten agents, one opinion</h3><p>The obvious answer gets one agent. Every other agent is banned from it, then blind judges rank the entries.</p></li>
+    <li><code>/nash:review</code><h3>Reviews full of nitpicks</h3><p>A bug bounty. Only proven bugs score, and a false alarm costs points.</p></li>
+    <li><code>/nash:debug</code><h3>Stuck on the first guess</h3><p>Rival theories each name their odds. The cheapest experiment that splits them runs first.</p></li>
+    <li><code>/nash:test</code><h3>Tests that catch nothing</h3><p>Red agents plant bugs. Blue agents write the tests that kill them.</p></li>
+    <li><code>/nash:loop</code><h3>Loops that never stop</h3><p>A fresh critic each round, one secret audit, and checks frozen before round one.</p></li>
+  </ul>
+</section>
+
+<section class="bounty">
+  <div class="container bounty-in">
+    <div>
+      <h2>A false alarm costs double</h2>
+      <p class="lead">The scoring rule from <code>/nash:review</code>. File an unproven bug and see what you stand to lose.</p>
+      <fieldset class="sev"><legend>How bad is the bug?</legend>
+        <label><input type="radio" name="sev" value="1"><span>Low</span></label>
+        <label><input type="radio" name="sev" value="3"><span>Medium</span></label>
+        <label><input type="radio" name="sev" value="8" checked><span>High</span></label>
+        <label><input type="radio" name="sev" value="20"><span>Critical</span></label>
+      </fieldset>
+      <label class="conf" for="conf">How sure are you? <output id="confOut" for="conf">75%</output></label>
+      <input id="conf" type="range" min="5" max="100" step="5" value="75">
+    </div>
+    <dl class="pay" aria-live="polite">
+      <div><dt>If it proves real</dt><dd id="win">+6</dd></div>
+      <div><dt>If it doesn’t</dt><dd id="lose">−12</dd></div>
+      <div><dt>A style opinion</dt><dd>0</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="demo container" id="demo">
+  <h2>One minute, all five games</h2>
+  <video controls preload="none" playsinline poster="poster.jpg" width="1920" height="1080" aria-label="Narrated one-minute demo of nash">
+    <source src="https://cdn.jsdelivr.net/gh/prathameshfuke/nash@main/assets/nash-demo.mp4" type="video/mp4">
+  </video>
+</section>
+
+<section class="results container" id="results">
+  <h2>What happened when we ran it</h2>
+  <div class="res">
+    <article class="big"><h3>Bugs the tests caught</h3><p class="fig">38% <span>to</span> 100%</p><p>A cart module with a passing test suite caught 5 of 13 planted bugs. After <code>/nash:test</code> added 8 tests, it caught all 13.</p></article>
+    <article><h3>Different answers</h3><p class="fig">1 <span>to</span> 5</p><p>Five plain agents all said Redis cache. With nash, all five differed. The cache still won, after beating real rivals.</p></article>
+    <article><h3>Review was a tie</h3><p class="fig">4 <span>and</span> 4</p><p>A plain reviewer also found all 4 planted bugs. The difference was proof: every nash finding came with a repro that ran.</p></article>
+  </div>
+  <p class="caveat">Small fixtures, single runs, the same model throughout. Read these as demos, not benchmarks. Debug and loop have no benchmark yet.</p>
+</section>
+
+<section class="why">
+  <div class="container"><p class="say">Copies of one model aim for the same obvious answer. Personas don’t fix that. Rules do.</p>
+  <p>The research: <a href="https://arxiv.org/abs/2510.22954">Artificial Hivemind</a>, <a href="https://arxiv.org/abs/2601.22184">focal points in language models</a>, and <a href="https://github.com/prathameshfuke/nash#research">the full reading list</a>.</p></div>
+</section>
+
+<section class="install container" id="install">
+  <h2>Two lines in Claude Code</h2>
+  <ol>
+    <li><code>/plugin marketplace add prathameshfuke/nash</code><button type="button" class="btn copy">Copy</button></li>
+    <li><code>/plugin install nash@nash</code><button type="button" class="btn copy">Copy</button></li>
+  </ol>
+</section>
+</main>
+<footer class="container foot">
+  <p class="footmark">nash</p>
+  <p><a href="https://github.com/prathameshfuke/nash">Source on GitHub</a> <a href="https://github.com/prathameshfuke/nash/releases/latest">4K demo download</a> <a href="https://github.com/prathameshfuke">Made by Prathamesh Fuke</a></p>
+  <p>MIT licensed. Not affiliated with Anthropic.</p>
+</footer>
+<script src="app.js" defer></script>
+</body>
+</html>
